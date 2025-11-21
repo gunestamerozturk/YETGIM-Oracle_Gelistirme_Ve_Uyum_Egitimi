@@ -1,0 +1,254 @@
+//Sporcu tablosundaki tüm kayıtları getirir
+select * from sporcu
+
+//Sporcu tablosundaki tüm kayıtları Ad, Soyad ve Lisans No sütunlarıyla listeler
+select ad,soyad,lisans_no from sporcu
+
+//Brans tablosundaki tüm verileri listeler
+select * from brans
+
+//Brans tablosundaki verileri Brans adı sütunu ile listeler
+select brans_name from brans
+
+//Belirli bir branşta faaliyet gösteren sporcuların listesi
+select * from sporcu where brans_ıd = 2
+
+//Maaşı 50000 ve üzeri olan sporcuların listesi
+select * from sporcu where salary >= 50000
+
+//Belirli bir tarihten önce doğan sporcular
+select ad,soyad,dogum_tarihi from sporcu where dogum_tarihi < Date'1995-01-01'
+
+//Şehir ID = 5 olan sporcular
+select ad,soyad,sehir_id from sporcu where sehir_id = 5
+
+//Şehir ID = 3 olmayan sporcular
+select ad,soyad,sehir_id from sporcu where sehir_id != 3
+
+//40000 ile 50000 arasında kazanan sporcular
+select ad,soyad,salary from sporcu where salary between 40000 and 50000
+
+//Branş ID 2,4 veya 6 olan sporcular
+select ad,soyad,brans_id from sporcu where brans_id in (2,4,6)
+
+//Adında 'me' geçen sporcular
+select ad,soyad from sporcu where ad like '%me%'
+
+//Şehir ID değeri boş olan sporcular
+select * from sporcu where sehir_id is null
+
+//Maaşı 40000'den fazla ve şehir ID değeri 2 olan sporcular
+select * from sporcu where salary > 40000 and sehir_id = 2
+
+//Şehir ID değeri 3 veya 5 olan sporcular
+select * from sporcu where sehir_id = 3 or sehir_id = 5
+
+//Branş ID değeri 2 olmayan sporcular
+select * from sporcu where not brans_id = 2
+
+//Sporcuların kazandıkları maaşa göre artan sıralı listesi
+select ad,soyad,salary from sporcu order by salary asc
+
+//Sporcuların kazandıkları maaşa göre azalan sıralı listesi
+select ad,soyad,salary from sporcu order by salary desc
+
+//Sporcuların doğum tarihine göre azalan ve maaşa göre artan sıralı listesi
+select ad,soyad,dogum_tarihi,salary from sporcu order by dogum_tarihi asc, salary desc
+
+//Sporcu tablosundaki branş ID numaralarının benzersiz listesi
+select distinct brans_id from sporcu
+
+//Maaşı 40000'den fazla olan sporcuların maaşa göre artan sırası
+select ad,soyad,salary from sporcu where salary > 40000 order by salary asc
+
+//Soyadı 'A' ile başlayan sporcular
+select ad,soyad from sporcu where soyad like 'A%'
+
+//Doğum tarihi 2000 olan sporcuları doğum tarih değeri içinde 2000 arayarak listeleme
+select * from sporcu where dogum_tarihi like '%2000%'
+
+//2000 yılında doğan sporcular
+select ad,soyad,dogum_tarihi from sporcu where extract(year from dogum_tarihi) = 2000
+
+//Maaşı 15000 ile 25000 arasında olan sporcular
+select ad,soyad,salary from sporcu where salary between 15000 and 25000
+
+//Maaş almayan sporcuların doğum tarihine göre sıralı listesi
+select ad,soyad,salary,dogum_tarihi from sporcu where salary is null order by dogum_tarihi desc
+
+//Adı 'A' ile başlayan ve maaşı 30000'den fazla olan sporcular
+select ad,soyad,salary from sporcu where ad like 'A%' and salary > 30000
+
+//Maaşı olmayan veya maaşı 28 ile başlayan sporcular
+select ad,soyad,salary from sporcu where salary is null or salary not like '28%'
+
+//Sporcuların isimlerinin büyük harf, soyisimlerinin küçük harf olacak şekilde listesi
+select upper(ad),lower(soyad),salary from sporcu 
+
+//Sporcuların ad ve soyadlarının 'Full Name' kolonu altında birleştirilerek gösterilmesi
+select ad ||' '|| soyad as "Full Name" from sporcu 
+select concat(ad,soyad) as FullName from sporcu
+select concat(concat(ad,' '),soyad) as FullName from sporcu 
+
+//Sporcuların isimlerinin uzunlukları
+select ad,length(ad) as "Ad Uzunluğu" from sporcu
+
+//İsimlerin ilk üç harfleri
+select ad,substr(ad,1,3) as Short_Name from sporcu
+
+//İsimlerinde 'ğ' harfi varsa g ile değiştirerek listelenmesi
+select ad,replace(ad,'ğ','g') as Modified_Name from sporcu
+
+//Sporcuların aylık maaşının yukarı ve aşağı yuvarlanmış halleriyle listelenmesi
+select ad,soyad,salary,round(salary/12,2) as Mothly_Salary,floor(salary/12) as Monthly_Floor,ceil(salary/12) as Mothly_Ceil from sporcu
+
+//Sporcuların aylık maaşlarının kalan küsuratları
+select ad,soyad,salary,round(salary/12,2) as Mothly_Salary,mod(round(salary/12,2),1000) from sporcu
+
+//Sporcuların yaşları
+select ad,soyad,dogum_tarihi,floor((sysdate - dogum_tarihi)/365) as Age from sporcu 
+
+//Sporcuların 30 gün sonraki yaşları
+select ad,soyad,dogum_tarihi,floor((sysdate - dogum_tarihi + 30)/365) as Age from sporcu 
+
+//Sporcuların doğum tarihlerine 6 ay eklendikten sonra yeni tarihler
+select ad,soyad,dogum_tarihi,add_months(dogum_tarihi,6) as New_BirthDate from sporcu 
+
+//Sporcuların doğum tarihlerinin gün, ay, yıl olarak ayrı sütunlarda gösterilmesi
+select ad,soyad,dogum_tarihi,extract(day from dogum_tarihi) as Dogum_Gunu,extract(month from dogum_tarihi) as Dogum_Ayi,extract(year from dogum_tarihi) as Dogum_Yili from sporcu
+
+//Tarih formatının farklı yazımı
+select dogum_tarihi, to_char(dogum_tarihi,'DD-MON-YYYY') from sporcu
+
+//Branşı olmayan sporcular
+select ad,soyad,brans_id from sporcu where brans_id is null
+
+//Branşı olmayan sporcuların Branş ID değerine '9999' yazıp listeleme
+select ad,soyad,NVL(brans_id,'9999') as Brans_ID from sporcu where brans_id is null
+
+//Yaş bilgisine göre ayrı sütunda kategorilendirme. Yaşı 23 ve daha küçük sporcular için 'Gelecek Vadeden', 24-28 yaş arası için 'Potansiyeline Ulaşmış', 29 ve üzeri yaş için 'Kariyer Sonuna Yakın', boş değerler için 'Belirsiz'.
+select ad,soyad,floor((sysdate - dogum_tarihi)/365) as Yas,
+case
+    when floor((sysdate - dogum_tarihi)/365) <=23 then 'Gelecek Vadeden'
+    when floor((sysdate - dogum_tarihi)/365) <=28 then 'Potansiyeline Ulaşmış'
+    when floor((sysdate - dogum_tarihi)/365) is null then 'Belirsiz'
+    else 'Kariyer Sonuna Yakın'
+end as Yas_Durumu
+from sporcu
+
+//Branş adlarını kategorize edip listeleme
+select ad,soyad,brans_id,
+case
+    when brans_id = 1 then 'Futbol'
+    when brans_id = 2 then 'Basketbol'
+    when brans_id = 3 then 'Voleybol'
+    when brans_id = 4 then 'Atletizm'
+    when brans_id = 5 then 'Yüzme'
+    else 'Branş Tanımlanmadı'
+end as Brans
+from sporcu
+
+//Sporcuların isimlerinin ve soyisimlerinin tek sütunda büyük harfle listelenmesi
+select upper(concat(ad,' ',soyad)) as FullName from sporcu
+
+//Sporcuların yaş durumu ve maaş durumuna göre analizini yapan sorgu
+select concat(concat(ad,' '),soyad) as Ad_Soyad,salary,
+    case
+        when salary < 20000 then 'Düşük Maaş'
+        when salary < 35000 then 'Orta Maaş'
+        when salary is null then 'Ücretsiz'
+        else 'Yüksek Maaş'
+    end as Salary_Status,
+    floor((sysdate - dogum_tarihi)/365) as Yas,
+    case
+        when floor((sysdate - dogum_tarihi)/365) <= 23 then 'Genç'
+        when floor((sysdate - dogum_tarihi)/365) <= 28 then 'Orta Yaş'
+        when dogum_tarihi is null then 'Belirsiz'
+        else 'Yaşlı'
+    end as Age_Status
+from sporcu
+
+//Sporcuların branş isimleriyle birlikte listesi
+select s.ad,s.soyad,b.brans_name from sporcu s INNER JOIN brans b on s.brans_id = b.brans_id
+
+//Branşı olmayan sporcuların listesi
+select s.ad,s.soyad,b.brans_name from sporcu s left JOIN brans b on s.brans_id = b.brans_id where b.brans_name is null
+
+//Tüm branşların sporcularla birlikte listesi
+select s.ad,s.soyad,b.brans_name from sporcu s RIGHT JOIN brans b on s.brans_id = b.brans_id where s.ad is null
+
+//Hem branş hem sporcu tablolarındaki tüm veriler
+select b.brans_name,s.ad,s.soyad from brans b FULL OUTER JOIN sporcu s on b.brans_id = s.brans_id
+
+//Tüm sporcularla branşların kombinasyonları
+select b.brans_name,s.ad,s.soyad from brans b CROSS JOIN sporcu s 
+
+//Sporcuların ülke bilgileri
+select s.ad,s.soyad,c.sehir_name,c2.country_name from sporcu s
+INNER JOIN Sehir c on s.sehir_id = c.sehir_id
+INNER JOIN Country c2 on c2.country_id = c.country_id
+
+//Sporcuların isimleri, maaşları ve ülke isimleri
+select s.ad,s.soyad as FullName,s.salary,c2.country_name from sporcu s
+LEFT JOIN SEHIR c on c.sehir_id = s.sehir_id
+LEFT JOIN COUNTRY c2 on c2.country_id = c.country_id
+
+//Hiç sporcu bulunmayan branşlar
+select b.brans_id, b.brans_name from brans b LEFT JOIN sporcu s on s.brans_id = b.brans_id where s.lisans_no is null
+
+//Her sporcunun ismi, branş adı, antrenör ve ülke adı listesi
+select s.ad,s.soyad,b.brans_name,b.direktor,c.country_name from sporcu s
+left join brans b on s.brans_id = b.brans_id
+left join sehir c1 on c1.sehir_id = s.sehir_id
+left join country c on c.country_id = c1.country_id
+
+//Türkiyedeki sporcuların isimleri ve şehirleri
+select s.ad,s.soyad,c1.sehir_name from sporcu s
+inner join Sehir c1 on c1.sehir_id = s.sehir_id
+inner join country c on c.country_id = c1.country_id
+where c.country_name = 'Türkiye'
+
+//Maaşı 30000 ve daha fazla olan sporcuların maaşları ve görevleri
+select s.ad,s.salary,g.gorev_name from sporcu s
+left join gorev g on s.gorev_id = g.gorev_id
+where s.salary >= 30000
+
+//En yüksek maaşlı sporcu
+select ad,soyad,salary from sporcu where salary = (select max(salary) from sporcu)
+
+//Ortalama maaşın üzerindeki sporcular
+select ad,soyad,salary from sporcu
+where salary >(select avg(salary) from sporcu)
+
+//Futbol ve basketbol branşlarındaki sporcular
+select ad,soyad,brans_id from sporcu
+where brans_id in(select brans_id from brans where brans_name in ('Futbol','Basketbol'))
+
+//Her branşın en düşük maaşlı sporcuları
+select ad,soyad,brans_id,salary from sporcu
+where (salary,brans_id) in (select min(salary),brans_id from sporcu group by brans_id)
+
+//Kendi branş ortalamasından fazla kazananlar
+select s1.ad,s1.soyad,s1.salary,s1.brans_id from sporcu s1
+where s1.salary > (select avg(s2.salary) from sporcu s2 where s2.brans_id = s1.brans_id)
+
+//Ortalama maaşı genel ortalamanın üzerinde olan branşlar
+select brans_id,avg(salary) as brans_avg_salary from sporcu
+group by brans_id HAVING avg(salary) > (select avg(salary) from sporcu)
+
+//En az maaş alan sporcu bilgileri 
+select s1.ad,s1.soyad,s1.salary from sporcu s1
+where s1.salary = (select min(s2.salary) from sporcu s2)
+
+//Kendi branşının ortalama maaşından fazla kazanan sporcular
+select s1.ad,s1.soyad,s1.salary,s1.brans_id from sporcu s1
+where s1.salary > (select avg(s2.salary) from sporcu s2 where s2.brans_id = s1.brans_id)
+
+//Her branşın en düşük maaş alan sporcuları
+select ad,soyad,brans_id,salary from sporcu
+where (salary,brans_id) in (select min(salary),brans_id from sporcu group by brans_id)
+
+
+
+
+
